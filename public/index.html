@@ -13,11 +13,11 @@
   --gebet:#6F45A0;--bibel:#8A5A2B;--kirche:#2F5E9E;--spanisch:#B5382C;--python:#2C7A52;
   --gym:#3B4A8C;--swim:#12808A;--run:#A9650F;--rest:#6F7C86;--food:#2E7A55;
   --good:#2C7F45;--bad:#B0432C;--warn:#9A5B0C;
-  --l-open:#9AA3AE;--l-no:#D2412F;--l-part:#C99300;--l-yes:#23A35E;--l-more:#2F7BE0;--glass:#DDE3E9;
+  --l-open:#9AA3AE;--l-no:#D2412F;--l-part:#C99300;--l-yes:#23A35E;--l-more:#2F7BE0;--l-ersetzt:#8C6FC0;--glass:#DDE3E9;
   --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181D;--card:#182228;--ink:#E7EDF1;--mute:#93A3AE;--line:#2A373F;--soft:#202C33;--on:#10181D;--gebet:#C3A4EC;--bibel:#DDAA70;--kirche:#8FB5EC;--spanisch:#F0897B;--python:#6CCB98;--gym:#93A0E8;--swim:#4FC3CC;--run:#ECAB52;--rest:#9AA7B0;--food:#67C99A;--good:#6CCB86;--bad:#F08A72;--warn:#ECAB52;--l-open:#B9C0CC;--l-no:#FF5B47;--l-part:#FFC531;--l-yes:#34D67D;--l-more:#4F9DFF;--glass:#232B32;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10181D;--card:#182228;--ink:#E7EDF1;--mute:#93A3AE;--line:#2A373F;--soft:#202C33;--on:#10181D;--gebet:#C3A4EC;--bibel:#DDAA70;--kirche:#8FB5EC;--spanisch:#F0897B;--python:#6CCB98;--gym:#93A0E8;--swim:#4FC3CC;--run:#ECAB52;--rest:#9AA7B0;--food:#67C99A;--good:#6CCB86;--bad:#F08A72;--warn:#ECAB52;--l-open:#B9C0CC;--l-no:#FF5B47;--l-part:#FFC531;--l-yes:#34D67D;--l-more:#4F9DFF;--glass:#232B32;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181D;--card:#182228;--ink:#E7EDF1;--mute:#93A3AE;--line:#2A373F;--soft:#202C33;--on:#10181D;--gebet:#C3A4EC;--bibel:#DDAA70;--kirche:#8FB5EC;--spanisch:#F0897B;--python:#6CCB98;--gym:#93A0E8;--swim:#4FC3CC;--run:#ECAB52;--rest:#9AA7B0;--food:#67C99A;--good:#6CCB86;--bad:#F08A72;--warn:#ECAB52;--l-open:#B9C0CC;--l-no:#FF5B47;--l-part:#FFC531;--l-yes:#34D67D;--l-more:#4F9DFF;--l-ersetzt:#B49AE6;--glass:#232B32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181D;--card:#182228;--ink:#E7EDF1;--mute:#93A3AE;--line:#2A373F;--soft:#202C33;--on:#10181D;--gebet:#C3A4EC;--bibel:#DDAA70;--kirche:#8FB5EC;--spanisch:#F0897B;--python:#6CCB98;--gym:#93A0E8;--swim:#4FC3CC;--run:#ECAB52;--rest:#9AA7B0;--food:#67C99A;--good:#6CCB86;--bad:#F08A72;--warn:#ECAB52;--l-open:#B9C0CC;--l-no:#FF5B47;--l-part:#FFC531;--l-yes:#34D67D;--l-more:#4F9DFF;--l-ersetzt:#B49AE6;--glass:#232B32;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--f-ui);font-variant-numeric:tabular-nums}
@@ -216,10 +216,10 @@ details.rep summary small{color:var(--mute);font-size:13px}
 .si .ic{min-height:34px;padding:0 10px;border-color:transparent;background:none;color:var(--mute)}
 
 /* Gebet: Ampel */
-.s-open{--c:var(--l-open)}.s-no{--c:var(--l-no)}.s-part{--c:var(--l-part)}.s-yes{--c:var(--l-yes)}.s-more{--c:var(--l-more)}
+.s-open{--c:var(--l-open)}.s-no{--c:var(--l-no)}.s-part{--c:var(--l-part)}.s-yes{--c:var(--l-yes)}.s-more{--c:var(--l-more)}.s-ersetzt{--c:var(--l-ersetzt)}
 .lamp{display:block;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 22%,var(--glass)),color-mix(in srgb,var(--c) 10%,var(--glass)) 70%);box-shadow:inset 0 1px 4px rgba(0,0,0,.25)}
 .lamp.lit{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 75%,#000));box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
-.signal{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.signal{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .sig{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;border-radius:12px;padding:6px 2px;min-width:0}
 .sig .lamp{width:34px;height:34px}
 .sig b{font-size:18px;font-weight:750;line-height:1}
@@ -245,6 +245,7 @@ details.rep summary small{color:var(--mute);font-size:13px}
 .mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;gap:8px;text-align:left;padding:12px;border-radius:14px;min-height:130px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 65%);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));min-width:0}
 .tile.s-open{background:var(--card);border-color:var(--line)}
+.tile.s-ersetzt{opacity:.72}
 .tile .top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .tile .lamp{width:12px;height:12px}
 .tile .tx{flex:1;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -457,8 +458,8 @@ const TPL0={order:['1','2','3'],t:{
   '2':{n:'Tag 2',ex:[{n:'Pogo Jumps',s:3,w:'12',r:'15'},{n:'Military Press',s:4,w:'38',r:'5'},{n:'Kreuzheben',s:3,w:'130',r:'8'},{n:'Bankdrücken',s:3,w:'80',r:'8'},{n:'Wood Chopper',s:3,w:'15',r:'12'}]},
   '3':{n:'Tag 3',ex:[{n:'Power Clean / Clean High Pull',s:3,w:'90',r:'5'},{n:'Barbell Rows',s:3,w:'100',r:'5-8'},{n:'Dips',s:3,w:'10',r:'5-8'},{n:'Romanian Deadlift',s:3,w:'95',r:'5-8'},{n:'Side Bends',s:3,w:'24',r:'10'},{n:'Lateral Raises',s:3,w:'16',r:'15'},{n:'Neck Lateral Flexion (links + rechts)',s:3,w:'20',r:'15'}]}
 }};
-const PST={open:'Offen',no:'Nicht erhört',part:'Zum Teil erhört',yes:'Erhört',more:'Mehr als erhört'};
-const PORDER=['open','no','part','yes','more'];
+const PST={open:'Offen',no:'Nicht erhört',part:'Zum Teil erhört',yes:'Erhört',more:'Mehr als erhört',ersetzt:'Ersetzt'};
+const PORDER=['open','no','part','yes','more','ersetzt'];
 const PW={no:0,part:.5,yes:1,more:1.5};
 const PR={Hoch:0,Mittel:1,Niedrig:2};
 /* Eigene Blöcke stehen schon oben bei Gewohnheiten und Training, nicht noch einmal bei den Terminen */
@@ -1039,11 +1040,12 @@ function shopClick(b){
 let gFilter='all',gSheet=null,gConfirm=false,gInfo=false;
 const gSort=a=>a.sort((x,y)=>(y[1].date||'').localeCompare(x[1].date||'')||(y[1].created||0)-(x[1].created||0));
 function gQuote(all){
-  const dec_=all.filter(([,p])=>PW[p.status]!=null),nd=dec_.length,open=all.length-nd;
+  const isOpen=p=>(p.status||'open')==='open';
+  const dec_=all.filter(([,p])=>PW[p.status]!=null),nd=dec_.length,open=all.filter(([,p])=>isOpen(p)).length;
   const q=nd?dec_.reduce((s,[,p])=>s+PW[p.status],0)/nd*100:null,r=q==null?null:Math.round(q);
   const k=r==null?'open':r>100?'more':r>=75?'yes':r>=40?'part':'no';
   const t0=Date.parse(today());
-  const stale=all.filter(([,p])=>PW[p.status]==null&&p.date&&(t0-Date.parse(p.date))/864e5>90).length;
+  const stale=all.filter(([,p])=>isOpen(p)&&p.date&&(t0-Date.parse(p.date))/864e5>90).length;
   return {nd,open,r,k,stale};
 }
 function gebetView(){
@@ -1057,13 +1059,13 @@ function gebetView(){
     +'<div class="scale" aria-hidden="true"><span style="left:0">0</span><span style="left:33.333%">50</span><span style="left:66.667%">100 %</span><span style="left:100%">150</span></div>'
     +'<p class="hint">Gebetet an <b>'+prayed+'</b> von '+(wk[0]>t?7:Math.min(past,7))+' Tagen dieser Woche.'+(r!=null&&nd<5?' Bei so wenigen entschiedenen Gebeten schwankt die Quote noch stark.':'')+'</p>';
   if(stale)h+='<p class="msg">'+(stale===1?'1 Gebet ist':stale+' Gebete sind')+' seit über drei Monaten offen. Hat sich dort nichts getan, stell '+(stale===1?'es':'sie')+' auf „Nicht erhört“, sonst wirkt die Quote besser, als sie ist.</p>';
-  h+='<details class="more" id="ginfo"'+(gInfo?' open':'')+'><summary>So wird gerechnet</summary><p class="hint">Jedes entschiedene Gebet zählt mit seinem Wert: mehr als erhört 150 %, erhört 100 %, zum Teil 50 %, nicht erhört 0 %. Daraus der Durchschnitt. Offene zählen nicht.</p></details></section>';
+  h+='<details class="more" id="ginfo"'+(gInfo?' open':'')+'><summary>So wird gerechnet</summary><p class="hint">Jedes entschiedene Gebet zählt mit seinem Wert: mehr als erhört 150 %, erhört 100 %, zum Teil 50 %, nicht erhört 0 %. Daraus der Durchschnitt. Offene und ersetzte zählen nicht.</p></details></section>';
   const cnt={};PORDER.forEach(x=>cnt[x]=0);all.forEach(([,p])=>cnt[p.status||'open']++);
   h+='<section class="card"><div class="signal" role="group" aria-label="Nach Status filtern">'+PORDER.map(s=>'<button class="sig s-'+s+'" data-a="gfilter" data-s="'+s+'" aria-pressed="'+(gFilter===s)+'"><span class="lamp'+((gFilter==='all'?cnt[s]>0:gFilter===s)?' lit':'')+'"></span><b>'+cnt[s]+'</b><span>'+PST[s]+'</span></button>').join('')+'</div>'
-    +(gFilter==='all'?'<p class="hint">Tippe auf eine Lampe, um nur diese Gebete zu sehen.</p>':'<div class="row"><span class="hint">Nur „'+PST[gFilter]+'“</span><button data-a="gfilter" data-s="all">Alle zeigen</button></div>')+'</section>';
-  const shown=all.filter(([,p])=>gFilter==='all'||(p.status||'open')===gFilter);
+    +(gFilter==='all'?'<p class="hint">Tippe auf eine Lampe, um nur diese Gebete zu sehen.'+(cnt.ersetzt?' Ersetzte sind ausgeblendet.':'')+'</p>':'<div class="row"><span class="hint">Nur „'+PST[gFilter]+'“</span><button data-a="gfilter" data-s="all">Alle zeigen</button></div>')+'</section>';
+  const shown=all.filter(([,p])=>gFilter==='all'?(p.status||'open')!=='ersetzt':(p.status||'open')===gFilter);
   if(!n)h+='<p class="hint">'+(!prayers.ready&&MODE==='db'?'Lade …':'Noch keine Gebete. Tippe auf „+ Gebet“.')+'</p>';
-  else if(!shown.length)h+='<p class="hint">Keine Gebete mit dem Status „'+PST[gFilter]+'“.</p>';
+  else if(!shown.length)h+='<p class="hint">'+(gFilter==='all'?'Alle Gebete sind ersetzt.':'Keine Gebete mit dem Status „'+PST[gFilter]+'“.')+'</p>';
   else{
     const groups=[];let cur=null;
     shown.forEach(it=>{const mk=(it[1].date||'').slice(0,7);if(!cur||cur.k!==mk){cur={k:mk,items:[]};groups.push(cur)}cur.items.push(it)});
@@ -1078,7 +1080,7 @@ function gSheetHTML(){
   const s=p.status||'open';
   let h='<div class="sheet-in"><div class="head"><h2 id="sheetTitle">Gebet vom '+fmtDate(p.date)+'</h2><button data-a="gclose">Fertig</button></div>';
   h+='<div class="pole"><div class="box" role="group" aria-label="Ampel: Status wählen">'+['no','part','yes','more'].map(k=>'<button class="s-'+k+'" data-a="glamp" data-s="'+k+'" aria-pressed="'+(s===k)+'"><span class="lamp'+(s===k?' lit':'')+'"></span><span>'+PST[k]+'</span></button>').join('')+'</div>';
-  h+='<div style="display:grid;gap:10px;min-width:0"><div class="state s-'+s+'">'+PST[s]+'</div><p class="hint">'+(s==='open'?'Alle Lampen aus heißt: noch offen. Tippe eine Lampe an, wenn sich etwas tut.':'Tippe die leuchtende Lampe noch einmal, um auf „Offen“ zurückzustellen.')+'</p><div><div class="lbl">Verlauf</div><ul class="hist">'+gHist(p).map(e=>'<li class="s-'+e.s+'"><span class="lamp'+(e.s!=='open'?' lit':'')+'"></span><time>'+fmtDate(e.d)+'</time><span>'+e.t+'</span></li>').join('')+'</ul></div></div></div>';
+  h+='<div style="display:grid;gap:10px;min-width:0"><div class="state s-'+s+'">'+PST[s]+'</div><p class="hint">'+(s==='open'?'Alle Lampen aus heißt: noch offen. Tippe eine Lampe an, wenn sich etwas tut.':s==='ersetzt'?'Durch ein neueres Gebet abgelöst. Zählt nicht zur Quote und ist in der Liste ausgeblendet.':'Tippe die leuchtende Lampe noch einmal, um auf „Offen“ zurückzustellen.')+'</p><div><button class="s-ersetzt" data-a="glamp" data-s="ersetzt" aria-pressed="'+(s==='ersetzt')+'">'+(s==='ersetzt'?'Wieder öffnen':'Als ersetzt markieren')+'</button></div><div><div class="lbl">Verlauf</div><ul class="hist">'+gHist(p).map(e=>'<li class="s-'+e.s+'"><span class="lamp'+(e.s!=='open'?' lit':'')+'"></span><time>'+fmtDate(e.d)+'</time><span>'+e.t+'</span></li>').join('')+'</ul></div></div></div>';
   h+='<label class="f">Gebet<textarea id="gstext" rows="3" data-in="gf" data-f="text">'+esc(p.text)+'</textarea></label>';
   h+='<label class="f">Datum<input type="date" id="gsdate" data-in="gf" data-f="date" value="'+esc(p.date)+'"></label>';
   h+='<label class="f">Notiz<textarea id="gsnote" rows="3" data-in="gf" data-f="note" placeholder="Wie wurde es erhört? Was hat sich getan?">'+esc(p.note)+'</textarea></label>';

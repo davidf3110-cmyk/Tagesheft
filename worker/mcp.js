@@ -12,7 +12,7 @@ Daten liegen als Dokumente in Sammlungen. Wichtigste Felder:
 - todos/<id>: {t, due (JJJJ-MM-TT oder leer), pr: Hoch|Mittel|Niedrig, ber, src, note, st: open|done, done (Datum), created}
 - days/<JJJJ-MM-TT>: h = abgehakte Gewohnheiten {gebet, bibel, kirche, spanisch, python: true}
 - sessions/<JJJJ-MM-TT>: Training {type: gym|run|swim|rest, tpl, ex: [{n, sets: [{w, r}]}], dist, laps, pool, min, sec, feel 1–5, note, kg}
-- prayers/<id>: {text (privat!), date, status: open|no|part|yes|more, hist, changed}. Gebetstexte nie in Berichte, Push-Nachrichten oder andere Dienste übernehmen.
+- prayers/<id>: {text (privat!), date, status: open|no|part|yes|more|ersetzt, hist, changed}. ersetzt = durch ein neueres Gebet abgelöst, zählt weder als offen noch zur Quote. Gebetstexte nie in Berichte, Push-Nachrichten oder andere Dienste übernehmen.
 - shop/<id>: Einkaufsliste {t, done, at}
 - orte/<id>: {n, region, land, cc, lat, lon, war (true = schon bereist), prio, besucht}
 - jobs/<id>: gemerkte Stellen {pos, firma, ort, pass, link, found, frist, note, st}

@@ -119,7 +119,8 @@ export async function lifeContext(env, scope) {
     const W = { no: 0, part: 0.5, yes: 1, more: 1.5 };
     const dec = prayers.filter(([, p]) => W[p.status] != null);
     const q = dec.length ? Math.round((dec.reduce((s, [, p]) => s + W[p.status], 0) / dec.length) * 100) : null;
-    lines.push(`\nGebetsampel (nur Zahlen, Texte sind privat): ${prayers.length} Gebete, ${dec.length} entschieden, Quote ${q ?? '–'} %.`);
+    const ers = prayers.filter(([, p]) => p.status === 'ersetzt').length;
+    lines.push(`\nGebetsampel (nur Zahlen, Texte sind privat): ${prayers.length} Gebete, ${dec.length} entschieden${ers ? `, ${ers} ersetzt` : ''}, Quote ${q ?? '–'} %.`);
     const sh = shop.filter(([, x]) => !x.done).map(([, x]) => x.t);
     if (sh.length) lines.push('Einkaufsliste: ' + sh.join(', '));
   }
