@@ -216,7 +216,7 @@ details.rep summary small{color:var(--mute);font-size:13px}
 .si .ic{min-height:34px;padding:0 10px;border-color:transparent;background:none;color:var(--mute)}
 
 /* Gebet: Ampel */
-.s-open{--c:var(--l-open)}.s-ersetzt{--c:var(--mute)}.s-no{--c:var(--l-no)}.s-part{--c:var(--l-part)}.s-yes{--c:var(--l-yes)}.s-more{--c:var(--l-more)}
+.s-open{--c:var(--l-open)}.s-no{--c:var(--l-no)}.s-part{--c:var(--l-part)}.s-yes{--c:var(--l-yes)}.s-more{--c:var(--l-more)}
 .lamp{display:block;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 22%,var(--glass)),color-mix(in srgb,var(--c) 10%,var(--glass)) 70%);box-shadow:inset 0 1px 4px rgba(0,0,0,.25)}
 .lamp.lit{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 75%,#000));box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
 .signal{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
@@ -245,7 +245,6 @@ details.rep summary small{color:var(--mute);font-size:13px}
 .mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;gap:8px;text-align:left;padding:12px;border-radius:14px;min-height:130px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 65%);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));min-width:0}
 .tile.s-open{background:var(--card);border-color:var(--line)}
-.tile.s-ersetzt{background:var(--card);border-color:var(--line);border-style:dashed;opacity:.6}.tile.s-ersetzt .tx{text-decoration:line-through;text-decoration-color:var(--mute)}.tile.s-ersetzt .st{color:var(--mute)}
 .tile .top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .tile .lamp{width:12px;height:12px}
 .tile .tx{flex:1;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -458,9 +457,7 @@ const TPL0={order:['1','2','3'],t:{
   '2':{n:'Tag 2',ex:[{n:'Pogo Jumps',s:3,w:'12',r:'15'},{n:'Military Press',s:4,w:'38',r:'5'},{n:'Kreuzheben',s:3,w:'130',r:'8'},{n:'Bankdrücken',s:3,w:'80',r:'8'},{n:'Wood Chopper',s:3,w:'15',r:'12'}]},
   '3':{n:'Tag 3',ex:[{n:'Power Clean / Clean High Pull',s:3,w:'90',r:'5'},{n:'Barbell Rows',s:3,w:'100',r:'5-8'},{n:'Dips',s:3,w:'10',r:'5-8'},{n:'Romanian Deadlift',s:3,w:'95',r:'5-8'},{n:'Side Bends',s:3,w:'24',r:'10'},{n:'Lateral Raises',s:3,w:'16',r:'15'},{n:'Neck Lateral Flexion (links + rechts)',s:3,w:'20',r:'15'}]}
 }};
-const PST={open:'Offen',no:'Nicht erhört',part:'Zum Teil erhört',yes:'Erhört',more:'Mehr als erhört',ersetzt:'Ersetzt'};
-/* „Ersetzt“: durch ein neueres Gebet abgelöst – zählt weder als offen noch in die Quote */
-const isErs=p=>(p&&p.status)==='ersetzt';
+const PST={open:'Offen',no:'Nicht erhört',part:'Zum Teil erhört',yes:'Erhört',more:'Mehr als erhört'};
 const PORDER=['open','no','part','yes','more'];
 const PW={no:0,part:.5,yes:1,more:1.5};
 const PR={Hoch:0,Mittel:1,Niedrig:2};
@@ -1050,7 +1047,7 @@ function gQuote(all){
   return {nd,open,r,k,stale};
 }
 function gebetView(){
-  const every=gSort(prayers.all()),ers=every.filter(([,p])=>isErs(p)),all=every.filter(([,p])=>!isErs(p)),n=every.length;
+  const all=gSort(prayers.all()),n=all.length;
   const {nd,open,r,k,stale}=gQuote(all);
   const wk=weekDays(),t=today(),prayed=wk.filter(x=>done(x,'gebet')).length,past=wk.filter(x=>x<=t).length;
   const pct=v=>(v/150*100).toFixed(3)+'%',bs=r==null?0:Math.min(r,100),mo=r==null?0:Math.max(Math.min(r,150)-100,0);
@@ -1063,15 +1060,14 @@ function gebetView(){
   h+='<details class="more" id="ginfo"'+(gInfo?' open':'')+'><summary>So wird gerechnet</summary><p class="hint">Jedes entschiedene Gebet zählt mit seinem Wert: mehr als erhört 150 %, erhört 100 %, zum Teil 50 %, nicht erhört 0 %. Daraus der Durchschnitt. Offene zählen nicht.</p></details></section>';
   const cnt={};PORDER.forEach(x=>cnt[x]=0);all.forEach(([,p])=>cnt[p.status||'open']++);
   h+='<section class="card"><div class="signal" role="group" aria-label="Nach Status filtern">'+PORDER.map(s=>'<button class="sig s-'+s+'" data-a="gfilter" data-s="'+s+'" aria-pressed="'+(gFilter===s)+'"><span class="lamp'+((gFilter==='all'?cnt[s]>0:gFilter===s)?' lit':'')+'"></span><b>'+cnt[s]+'</b><span>'+PST[s]+'</span></button>').join('')+'</div>'
-    +(gFilter==='all'?'<p class="hint">Tippe auf eine Lampe, um nur diese Gebete zu sehen.</p>':'<div class="row"><span class="hint">Nur „'+PST[gFilter]+'“</span><button data-a="gfilter" data-s="all">Alle zeigen</button></div>')
-    +(ers.length&&gFilter!=='ersetzt'?'<div class="row"><button class="sm" data-a="gfilter" data-s="ersetzt">'+ers.length+' ersetzte Gebete anzeigen</button></div>':'')+'</section>';
-  const shown=gFilter==='ersetzt'?ers:all.filter(([,p])=>gFilter==='all'||(p.status||'open')===gFilter);
+    +(gFilter==='all'?'<p class="hint">Tippe auf eine Lampe, um nur diese Gebete zu sehen.</p>':'<div class="row"><span class="hint">Nur „'+PST[gFilter]+'“</span><button data-a="gfilter" data-s="all">Alle zeigen</button></div>')+'</section>';
+  const shown=all.filter(([,p])=>gFilter==='all'||(p.status||'open')===gFilter);
   if(!n)h+='<p class="hint">'+(!prayers.ready&&MODE==='db'?'Lade …':'Noch keine Gebete. Tippe auf „+ Gebet“.')+'</p>';
   else if(!shown.length)h+='<p class="hint">Keine Gebete mit dem Status „'+PST[gFilter]+'“.</p>';
   else{
     const groups=[];let cur=null;
     shown.forEach(it=>{const mk=(it[1].date||'').slice(0,7);if(!cur||cur.k!==mk){cur={k:mk,items:[]};groups.push(cur)}cur.items.push(it)});
-    h+=groups.map(g=>{const[y,mo_]=g.k.split('-');return '<section style="display:grid;gap:8px"><div class="lbl">'+(mo_?MON[+mo_-1]+' '+y:'Ohne Datum')+'</div><div class="mosaic">'+g.items.map(([id,p])=>{const s=p.status||'open';return '<button class="tile s-'+s+'" data-a="gopen" data-id="'+id+'"><span class="top"><span class="lamp'+(s!=='open'&&s!=='ersetzt'?' lit':'')+'"></span>'+fmtDate(p.date)+'</span><span class="tx">'+esc(p.text)+'</span><span class="st">'+PST[s]+(s!=='open'&&p.changed?' · '+fmtD(p.changed):'')+'</span></button>'}).join('')+'</div></section>'}).join('');
+    h+=groups.map(g=>{const[y,mo_]=g.k.split('-');return '<section style="display:grid;gap:8px"><div class="lbl">'+(mo_?MON[+mo_-1]+' '+y:'Ohne Datum')+'</div><div class="mosaic">'+g.items.map(([id,p])=>{const s=p.status||'open';return '<button class="tile s-'+s+'" data-a="gopen" data-id="'+id+'"><span class="top"><span class="lamp'+(s!=='open'?' lit':'')+'"></span>'+fmtDate(p.date)+'</span><span class="tx">'+esc(p.text)+'</span><span class="st">'+PST[s]+(s!=='open'&&p.changed?' · '+fmtD(p.changed):'')+'</span></button>'}).join('')+'</div></section>'}).join('');
   }
   return h;
 }
@@ -1082,11 +1078,10 @@ function gSheetHTML(){
   const s=p.status||'open';
   let h='<div class="sheet-in"><div class="head"><h2 id="sheetTitle">Gebet vom '+fmtDate(p.date)+'</h2><button data-a="gclose">Fertig</button></div>';
   h+='<div class="pole"><div class="box" role="group" aria-label="Ampel: Status wählen">'+['no','part','yes','more'].map(k=>'<button class="s-'+k+'" data-a="glamp" data-s="'+k+'" aria-pressed="'+(s===k)+'"><span class="lamp'+(s===k?' lit':'')+'"></span><span>'+PST[k]+'</span></button>').join('')+'</div>';
-  h+='<div style="display:grid;gap:10px;min-width:0"><div class="state s-'+s+'">'+PST[s]+'</div><p class="hint">'+(s==='ersetzt'?'Dieses Gebet ist durch ein neueres ersetzt. Es zählt nicht mehr in die Quote.':s==='open'?'Alle Lampen aus heißt: noch offen. Tippe eine Lampe an, wenn sich etwas tut.':'Tippe die leuchtende Lampe noch einmal, um auf „Offen“ zurückzustellen.')+'</p><div><div class="lbl">Verlauf</div><ul class="hist">'+gHist(p).map(e=>'<li class="s-'+e.s+'"><span class="lamp'+(e.s!=='open'?' lit':'')+'"></span><time>'+fmtDate(e.d)+'</time><span>'+e.t+'</span></li>').join('')+'</ul></div></div></div>';
+  h+='<div style="display:grid;gap:10px;min-width:0"><div class="state s-'+s+'">'+PST[s]+'</div><p class="hint">'+(s==='open'?'Alle Lampen aus heißt: noch offen. Tippe eine Lampe an, wenn sich etwas tut.':'Tippe die leuchtende Lampe noch einmal, um auf „Offen“ zurückzustellen.')+'</p><div><div class="lbl">Verlauf</div><ul class="hist">'+gHist(p).map(e=>'<li class="s-'+e.s+'"><span class="lamp'+(e.s!=='open'?' lit':'')+'"></span><time>'+fmtDate(e.d)+'</time><span>'+e.t+'</span></li>').join('')+'</ul></div></div></div>';
   h+='<label class="f">Gebet<textarea id="gstext" rows="3" data-in="gf" data-f="text">'+esc(p.text)+'</textarea></label>';
   h+='<label class="f">Datum<input type="date" id="gsdate" data-in="gf" data-f="date" value="'+esc(p.date)+'"></label>';
   h+='<label class="f">Notiz<textarea id="gsnote" rows="3" data-in="gf" data-f="note" placeholder="Wie wurde es erhört? Was hat sich getan?">'+esc(p.note)+'</textarea></label>';
-  h+='<div class="row"><button data-a="gers">'+(s==='ersetzt'?'Nicht mehr ersetzt':'Durch neueres Gebet ersetzt')+'</button></div>';
   h+=gConfirm?'<div class="row"><span>Gebet wirklich löschen?</span><button class="danger fill" data-a="gdelyes">Löschen</button><button data-a="gdelno">Abbrechen</button></div>':'<div class="row"><button class="danger" data-a="gdel">Gebet löschen</button></div>';
   return h+'</div>';
 }
@@ -1104,11 +1099,6 @@ function gClick(b){
   if(a==='glamp'){
     const x=prayers.edit(id),cur=x.status||'open',s=cur===b.dataset.s?'open':b.dataset.s,d=today();
     let hist=(x.hist||[]).slice();if(hist.length>1&&hist[hist.length-1].d===d)hist.pop();if(!hist.length||hist[hist.length-1].s!==s)hist.push({s,d});
-    x.status=s;x.changed=d;x.hist=hist;prayers.touch(id,0);return gRefreshSheet();
-  }
-  if(a==='gers'){
-    const x=prayers.edit(id),s=(x.status||'open')==='ersetzt'?'open':'ersetzt',d=today();
-    const hist=(x.hist||[]).slice();if(!hist.length||hist[hist.length-1].s!==s)hist.push({s,d});
     x.status=s;x.changed=d;x.hist=hist;prayers.touch(id,0);return gRefreshSheet();
   }
   if(a==='gdel'){gConfirm=true;return gRefreshSheet()}
