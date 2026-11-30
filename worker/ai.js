@@ -116,11 +116,6 @@ export async function lifeContext(env, scope) {
     sessions.filter(([k]) => k >= addD(t, -20)).sort().forEach(([k, x]) => { const l = sessLine(k, x); if (l) lines.push('- ' + l); });
     const kg = sessions.filter(([, x]) => has(x.kg)).sort().slice(-5).map(([k, x]) => k + ': ' + x.kg + ' kg');
     if (kg.length) lines.push('Körpergewicht: ' + kg.join(', '));
-    const W = { no: 0, part: 0.5, yes: 1, more: 1.5 };
-    const dec = prayers.filter(([, p]) => W[p.status] != null);
-    const q = dec.length ? Math.round((dec.reduce((s, [, p]) => s + W[p.status], 0) / dec.length) * 100) : null;
-    const ers = prayers.filter(([, p]) => p.status === 'ersetzt').length;
-    lines.push(`\nGebetsampel (nur Zahlen, Texte sind privat): ${prayers.length} Gebete, ${dec.length} entschieden${ers ? `, ${ers} ersetzt` : ''}, Quote ${q ?? '–'} %.`);
     const sh = shop.filter(([, x]) => !x.done).map(([, x]) => x.t);
     if (sh.length) lines.push('Einkaufsliste: ' + sh.join(', '));
   }
